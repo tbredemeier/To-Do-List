@@ -29,12 +29,12 @@ struct ContentView: View {
                 .onDelete(perform: { indexSet in
                     toDoList.items.remove(atOffsets: indexSet)
                 })
-                .navigationBarTitle("To Do List", displayMode: .inline)
-                .sheet(isPresented: $showingAddItemView) {
-                    AddItemView()
-                        .environment(toDoList)
-                }
             }
+            .sheet(isPresented: $showingAddItemView) {
+                AddItemView()
+                    .environment(toDoList)
+            }
+            .navigationBarTitle("To Do List", displayMode: .inline)
             .navigationBarItems(leading: EditButton(),
                                 trailing: Button(action: {
                                     showingAddItemView = true
@@ -49,7 +49,7 @@ struct ContentView: View {
     ContentView()
 }
 
-struct ToDoItem: Identifiable {
+struct ToDoItem: Identifiable, Codable {
     var id = UUID()
     var priority = String()
     var description = String()
